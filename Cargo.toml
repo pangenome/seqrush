@@ -78,7 +78,7 @@ use-sweepga = ["sweepga"]
 
 [dependencies]
 allwave = { path = "allwave", optional = true }
-lib_wfa2 = { git = "https://github.com/ekg/lib_wfa2", rev = "819b82cd842aabedcb962fd5b82380fe454234f6", optional = true }
+lib_wfa2 = { git = "https://github.com/AndreaGuarracino/lib_wfa2", rev = "05aff6313dac58c5fe556591f4a1b1338670121d", optional = true }
 sweepga = { git = "https://github.com/pangenome/sweepga.git", rev = "d7dc19c", optional = true }
 union-find = "0.3"
 uf_rush = "0.2"
