@@ -792,7 +792,7 @@ impl SeqRush {
             println!("Running FastGA alignment on {}...", fasta_path.display());
         }
 
-        let fastga = FastGAIntegration::new(args.frequency, args.threads);
+        let fastga = FastGAIntegration::new(args.frequency.unwrap_or(10), args.threads, 0, None);
         let temp_paf = match fastga.align_to_temp_paf(fasta_path, fasta_path) {
             Ok(paf) => paf,
             Err(e) => {
