@@ -215,8 +215,6 @@ impl LinearSGD {
                 let zipf = ZipfianDistribution::new(space.min(100), if theta > 0.0 { theta } else { 0.01 });
 
                 // Debug counters
-                let mut updates_made = 0;
-                let mut total_error = 0.0;
 
                 while work_todo.load(Ordering::Relaxed) {
                     // Sample a random step from all path steps
@@ -309,9 +307,6 @@ impl LinearSGD {
                         }
                     }
 
-                    // Debug: Track error
-                    total_error += (mag - d_ij).abs();
-                    updates_made += 1;
 
                     // Apply update
                     if mag > 1e-9 {

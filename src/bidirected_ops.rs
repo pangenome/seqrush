@@ -372,7 +372,6 @@ impl BidirectedGraph {
             let old_step_count = path.steps.len();
             let mut new_steps = Vec::new();
             let mut i = 0;
-            let mut replacements = 0;
 
             while i < path.steps.len() {
                 // Check for forward chain
@@ -385,7 +384,6 @@ impl BidirectedGraph {
                         }
                     }
                     if is_forward_chain {
-                        replacements += 1;
                         new_steps.push(new_handle_forward);
                         i += handles.len();
                         continue;
@@ -403,7 +401,6 @@ impl BidirectedGraph {
                         }
                     }
                     if is_reverse_chain {
-                        replacements += 1;
                         new_steps.push(new_handle_reverse);
                         i += rev_chain.len();
                         continue;

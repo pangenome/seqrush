@@ -102,7 +102,6 @@ impl SimpleSGD {
 
             let handle = thread::spawn(move || {
                 let mut rng = thread_rng();
-                let mut updates = 0u64;
 
                 while work_todo.load(Ordering::Relaxed) {
                     // Pick random edge
@@ -177,7 +176,6 @@ impl SimpleSGD {
                         }
                     }
 
-                    updates += 1;
                 }
             });
 
