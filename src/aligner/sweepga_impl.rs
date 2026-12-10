@@ -126,7 +126,7 @@ impl Aligner for SweepgaAligner {
         }
 
         // Step 2: Run FastGA alignment using sweepga library
-        let fastga = FastGAIntegration::new(self.frequency, self.threads);
+        let fastga = FastGAIntegration::new(self.frequency.unwrap_or(10), self.threads, 0, None);
         let temp_paf = fastga.align_to_temp_paf(fasta_path, fasta_path)
             .map_err(|e| format!("FastGA alignment failed: {}", e))?;
 

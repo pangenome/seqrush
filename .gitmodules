@@ -4,9 +4,6 @@
 [submodule "allwave"]
 	path = allwave
 	url = https://github.com/pangenome/allwave.git
-[submodule "WFA2-lib"]
-	path = WFA2-lib
-	url = https://github.com/smarco/WFA2-lib.git
 [submodule "seqwish-local"]
 	path = seqwish-local
 	url = https://github.com/ekg/seqwish.git

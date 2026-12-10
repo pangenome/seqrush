@@ -18,6 +18,10 @@ jobs:
       with:
         submodules: recursive
 
+    - name: Install system libraries (wfmash-rs and fastga-rs via sweepga)
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libzstd-dev cmake libbz2-dev liblzma-dev libcurl4-gnutls-dev libhts-dev libgsl-dev libjemalloc-dev
     - name: Setup Rust
       uses: actions-rs/toolchain@v1
       with:

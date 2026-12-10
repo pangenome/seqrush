@@ -211,7 +211,6 @@ seqrush/
 │       └── sweepga_impl.rs
 ├── tests/                          # Integration tests
 ├── allwave/                        # AllWave aligner (submodule)
-├── WFA2-lib/                       # WFA2 library (submodule)
 └── CLAUDE.md                       # Development guide
 ```
 
