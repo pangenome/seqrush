@@ -84,23 +84,28 @@ mod reverse_complement_tests {
         // Build the graph
         run_seqrush(args).unwrap();
 
-        // Read back the GFA to check orientations
+        // Every path must spell its input sequence, reading '-' steps as the
+        // reverse complement of the node. seq3_rc matches seq1 in both orientations.
         let gfa_content = fs::read_to_string(output.path()).unwrap();
-
-        // Check if any paths contain reverse orientations (- suffix)
-        let has_reverse_orientations = gfa_content
-            .lines()
-            .filter(|line| line.starts_with("P\t"))
-            .any(|line| line.contains("-"));
-
-        println!("GFA content:\n{}", gfa_content);
-        println!("Has reverse orientations: {}", has_reverse_orientations);
-
-        // Currently, we expect NO reverse orientations due to the bug
-        assert!(
-            !has_reverse_orientations,
-            "Graph should not have reverse orientations with current implementation"
-        );
+        let mut nodes = std::collections::HashMap::new();
+        for line in gfa_content.lines().filter(|l| l.starts_with("S\t")) {
+            let f: Vec<&str> = line.split('\t').collect();
+            nodes.insert(f[1].to_string(), f[2].as_bytes().to_vec());
+        }
+        let mut spelled = std::collections::HashMap::new();
+        for line in gfa_content.lines().filter(|l| l.starts_with("P\t")) {
+            let f: Vec<&str> = line.split('\t').collect();
+            let mut seq = Vec::new();
+            for step in f[2].split(',') {
+                let (id, orient) = step.split_at(step.len() - 1);
+                let node = &nodes[id];
+                seq.extend(if orient == "-" { reverse_complement(node) } else { node.clone() });
+            }
+            spelled.insert(f[1].to_string(), seq);
+        }
+        for (id, seq) in &sequences {
+            assert_eq!(spelled.get(*id), Some(seq), "path {} does not spell its sequence", id);
+        }
     }
 
     #[test]
