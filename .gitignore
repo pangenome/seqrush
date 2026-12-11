@@ -68,3 +68,6 @@ wfmash-*/
 hla_zoo_results/
 process_hla_zoo.sh
 generate_viz.sh
+
+# Local cargo home (registry cache)
+/.cargo_home/
