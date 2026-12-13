@@ -212,6 +212,22 @@ impl BidirectedGraph {
                 continue;
             }
 
+            // Walk back to the first handle of the chain. Starting in the
+            // middle merged only the part after `handle` per round, so a chain
+            // whose node ids decrease along it took one round per node.
+            let first = handle;
+            let mut handle = handle;
+            while let Some(&[prev]) = backward_edges.get(&handle).map(|v| v.as_slice()) {
+                if prev == first
+                    || visited.contains(&prev)
+                    || forward_edges.get(&prev).map(|v| v.len()) != Some(1)
+                    || !are_perfect_neighbors(prev, handle)
+                {
+                    break;
+                }
+                handle = prev;
+            }
+
             // Check if this could be the start of a chain
             let in_degree = backward_edges.get(&handle).map(|v| v.len()).unwrap_or(0);
             let out_degree = forward_edges.get(&handle).map(|v| v.len()).unwrap_or(0);
@@ -1720,6 +1736,27 @@ pub fn alignment_to_edges(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_simple_components_start_at_chain_head() {
+        // Chain 2 -> 1 -> 3: iteration reaches node 1 first, mid-chain
+        let mut graph = BidirectedGraph::new();
+        for id in 1..=3 {
+            graph.add_node(id, b"ACGT".to_vec());
+        }
+        graph.add_edge(Handle::forward(2), Handle::forward(1));
+        graph.add_edge(Handle::forward(1), Handle::forward(3));
+        graph.build_path("p".to_string(), vec![(2, false), (1, false), (3, false)]);
+        let components = graph.find_simple_components();
+        assert_eq!(
+            components,
+            vec![vec![
+                Handle::forward(2),
+                Handle::forward(1),
+                Handle::forward(3)
+            ]]
+        );
+    }
 
     #[test]
     fn test_bidirected_graph_creation() {
